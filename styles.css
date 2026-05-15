@@ -1,0 +1,137 @@
+main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-areas:
+    "header header"
+    "nav principal";
+  min-height: 100vh;
+}
+
+header {
+  grid-area: header;
+  background: #f5c1c1;
+  padding: 1rem;
+}
+
+#panel-izquierda {
+  grid-area: nav;
+  background: #f5c1c1;
+  padding: 1rem;
+}
+
+#principal {
+  grid-area: principal;
+  background: hwb(0 97% 3%);
+  padding: 1rem;
+  min-width: 0;
+}
+#cartas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#cartas > div {
+  background: lightblue;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+.carta-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#botones {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  #cartas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  #cartas {
+    grid-template-columns: 1fr;
+  }
+
+  #botones {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.pagina-guardados {
+  background: linear-gradient(180deg, #d0a4a4 0%, #d0a4a4 100%);
+}
+
+.pagina-guardados main {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "principal";
+}
+
+.pagina-guardados header {
+  background: #d0a4a4;
+  color:#d0a4a4;
+  border-radius: 10px;
+}
+
+.pagina-guardados #principal {
+  background: #fcfbfb;
+  border: 1px solid #d6e9ff;
+  border-radius: 10px;
+}
+
+#botones-orden {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#botones-orden button {
+  background: #e7a0a0;
+  color: #0f0909;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+#inicio {
+  background: #2e7d32;
+}
+
+#cartas-guardadas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#cartas-guardadas > div {
+  background: #eef7ff;
+  border: 1px solid #cfe6ff;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+@media (max-width: 900px) {
+  #cartas-guardadas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  #cartas-guardadas {
+    grid-template-columns: 1fr;
+  }
+}
